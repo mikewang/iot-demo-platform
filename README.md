@@ -1,60 +1,46 @@
 # Industrial IoT Demo Platform
 
-> 工业物联网销售演示项目 · **全部设备、数据和告警均为虚构数据**。
+> Public sales / portfolio demo for **Industrial IoT software development and device integration**.  
+> All devices, telemetry, alarms and screenshots in this repository are fictional or sanitized demo data.
 
-![Dashboard](docs/screenshots/dashboard.png)
+## What This Demo Shows
 
-## Overview
+This project demonstrates a typical Industrial IoT workflow from device connectivity to web visualization:
 
-这个仓库用于展示工业物联网项目从设备接入到 Web 可视化的典型能力，适合作为售前 Demo、技术能力介绍和需求沟通样例。
+- Device registry and online / offline status
+- MQTT / Modbus TCP / TCP / CAN Bus integration capability
+- Real-time telemetry monitoring
+- Historical trend analysis
+- Alarm severity and workflow status
+- Web dashboard visualization
+- Extensible APIs, mobile applications and third-party integration
 
-**演示能力：**
+## Project Inquiries
 
-- 设备管理与在线 / 离线状态
-- MQTT / Modbus TCP / TCP / CAN 接入能力展示
-- 实时 Telemetry 数据监控
-- 历史趋势查询
-- 告警分级与状态流转
-- Web 可视化 Dashboard
-- 第三方 API / APP / 小程序扩展方向
+If you have hardware, a device manual or a communication protocol but need an IoT platform, device integration, dashboard or mobile application, contact:
 
-> 该 Demo 不包含任何真实客户代码、协议、数据库、账号、IP、域名或业务数据。
+**Email:** [mikewang0814@gmail.com](mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry)
 
-## Online Demo
+Useful information to include in an inquiry:
 
-仓库发布到 GitHub 后，可通过 **GitHub Pages** 直接部署本 Demo。
-
-仓库设置：`Settings → Pages → Build and deployment → Deploy from a branch → main / root`。
-
-## Screenshots
-
-### 首页概览
-
-![Dashboard](docs/screenshots/dashboard.png)
-
-### 设备管理
-
-![Devices](docs/screenshots/devices.png)
-
-### 实时监控
-
-![Realtime](docs/screenshots/realtime.png)
-
-### 告警中心
-
-![Alarms](docs/screenshots/alarms.png)
+1. Device / product type
+2. Communication method or protocol
+3. Whether a protocol document is available
+4. Number of device types to integrate
+5. Required Web / Android / mobile interfaces
+6. Main business functions or monitoring requirements
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[传感器 / PLC / CAN设备]
-    B[IoT Gateway]
+    A[Sensors / PLC / CAN Devices]
+    B[IoT Gateway / Protocol Adapter]
     C[MQTT / TCP / Modbus / CAN]
-    D[IoT Platform]
-    E[(Database)]
+    D[IoT Backend]
+    E[(Database / Time-series Storage)]
     F[Web Dashboard]
-    G[Android APP / 小程序]
+    G[Android / Mobile]
     H[Third-party API]
 
     A --> B
@@ -66,88 +52,101 @@ flowchart LR
     D --> H
 ```
 
-这个 V1 Demo 使用静态 Mock 数据，重点是让客户快速理解系统能力。正式项目可扩展为：
+A production implementation can be extended into:
 
 ```text
-真实设备
+Industrial Devices
   ↓
-协议适配 / IoT Gateway
+Protocol Adapter / Edge Gateway
   ↓
 MQTT / TCP / Modbus / CAN
   ↓
-Spring Boot / IoT Backend
+IoT Backend Services
   ↓
-PostgreSQL / 时序数据库
+PostgreSQL / Time-series Storage
   ↓
-Web / APP / 小程序 / API
+Web / Android / Mobile / API
 ```
 
 ## Demo Pages
 
-| 页面 | 展示能力 |
+| Page | Capability |
 |---|---|
-| 首页概览 | KPI、实时趋势、状态分布、协议能力、最新告警 |
-| 设备管理 | 多类型设备、协议、在线状态、当前数据 |
-| 实时监控 | 设备选择、实时数值、动态曲线 |
-| 历史趋势 | 按设备 / 测点查询历史趋势 |
-| 告警中心 | 告警分级、触发值、状态流转 |
+| Overview | KPIs, live trend, device status, protocols and latest alarms |
+| Device Management | Device types, protocols, connectivity and current telemetry |
+| Real-time Monitoring | Device selector, live values and dynamic trends |
+| Historical Trends | Query simulated history by device and metric |
+| Alarm Center | Severity, trigger value and alarm workflow status |
 
-## Run Locally
+## Device & Protocol Capabilities
 
-无需安装 Node.js 或后端依赖。
+Typical customization work can include:
 
-```bash
-python -m http.server 8080
-```
-
-访问：
-
-```text
-http://localhost:8080
-```
-
-也可以直接使用任意静态 Web Server。
+- MQTT Topic / Payload design
+- MQTT telemetry, events and commands
+- Modbus TCP / Modbus RTU
+- TCP / UDP custom binary protocols
+- HTTP / WebSocket integration
+- CAN Bus data acquisition and parsing
+- CAN / DBC signal extraction
+- Device commands and remote configuration
+- Heartbeat and offline detection
+- Edge gateway software
+- Data forwarding to third-party platforms
+- Alarm engine and scheduled tasks
+- Automated reports
+- Android applications and mobile monitoring
+- Existing IoT system enhancement
+- Private deployment
 
 ## Suggested Production Stack
 
-正式工业物联网项目可采用：
+A production system can use technologies such as:
 
 - **Frontend:** Vue 3 / TypeScript / ECharts
 - **Backend:** Spring Boot / Java 21
 - **MQTT:** Mosquitto / EMQX
 - **Database:** PostgreSQL / TimescaleDB
 - **Gateway:** Java / Python / Embedded Linux
-- **Mobile:** Android / 微信小程序
+- **Mobile:** Android / Mini Program / mobile web
 - **Deployment:** Docker / Nginx / Private Cloud
 
-## Customization Capabilities
+## Run Locally
 
-可根据具体项目增加：
+This V1 sales demo is intentionally static and does not require a backend, database or MQTT broker.
 
-- 自定义二进制设备协议
-- MQTT Topic / Payload 设计
-- Modbus TCP / RTU
-- CAN Bus / DBC
-- 设备指令下发
-- 设备远程配置
-- 离线检测与心跳机制
-- 规则引擎与多级报警
-- 定时任务 / 任务调度
-- 自动报表
-- 第三方平台数据推送
-- Android APP / 微信小程序
-- 私有化部署
+```bash
+python -m http.server 8080
+```
+
+Then open:
+
+```text
+http://localhost:8080
+```
+
+## GitHub Pages
+
+The repository can be hosted directly with GitHub Pages:
+
+`Settings → Pages → Build and deployment → Deploy from a branch → main / root`
+
+The public URL is normally:
+
+```text
+https://mikewang.github.io/iot-demo-platform/
+```
 
 ## Data & Security Notice
 
-本项目仅用于演示软件设计与工业 IoT 系统能力：
+This repository is deliberately isolated from production systems:
 
-1. 设备编号均为虚构编号（如 `DEV-001`）。
-2. Telemetry 数据由前端随机模拟。
-3. 告警事件均为虚构样例。
-4. 不包含任何真实客户名称、IP、域名、MQTT 凭证、数据库连接信息或真实设备协议。
-5. 不从任何正式生产系统复制代码或 Git 历史。
+1. Device identifiers such as `DEV-001` are fictional.
+2. Telemetry values are generated by the browser-side simulator.
+3. Alarm events are fictional examples.
+4. No real customer names, IP addresses, domains, credentials, database connections or production device protocols are included.
+5. The repository is intended for sales demonstration and technical capability presentation only.
 
 ## Repository Use
 
-This repository is a portfolio / sales demonstration. Unless a separate license is provided, no license is granted to copy, redistribute, or use the source code in a production system.
+This repository is a portfolio / sales demonstration. Unless a separate license is provided, no license is granted to copy, redistribute or use the source code in a production system.
