@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="工业物联网 IoT 销售演示平台：设备接入、实时数据、历史趋势、告警与多协议能力展示。" />
+  <title>Industrial IoT Demo Platform</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">I</div>
+        <div>
+          <strong>IoT Demo</strong>
+          <span>工业物联网演示平台</span>
+        </div>
+      </div>
+      <div class="demo-badge">DEMO · 全部为虚拟数据</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>首页概览</button>
+        <button class="nav-item" data-view="devices"><span>▦</span>设备管理</button>
+        <button class="nav-item" data-view="realtime"><span>⌁</span>实时监控</button>
+        <button class="nav-item" data-view="history"><span>⌗</span>历史趋势</button>
+        <button class="nav-item" data-view="alarms"><span>!</span>告警中心</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="status-dot"></div>
+        <div><b>Demo 服务正常</b><span>Mock Telemetry Running</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">INDUSTRIAL IOT · SALES DEMO</div>
+          <h1 id="page-title">首页概览</h1>
+        </div>
+        <div class="top-actions">
+          <div class="live-pill"><span></span>实时模拟数据</div>
+          <button class="ghost-btn" id="reset-demo">重置 Demo</button>
+        </div>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="hero-card">
+          <div>
+            <div class="hero-kicker">从设备接入到 Web / APP</div>
+            <h2>工业设备有协议、没平台？<br/>可以从 0 到 1 快速落地。</h2>
+            <p>演示设备管理、MQTT / Modbus / TCP / CAN 接入能力、实时数据、历史趋势、告警与第三方对接。</p>
+            <div class="hero-tags">
+              <span>MQTT</span><span>Modbus</span><span>TCP</span><span>CAN</span><span>Web / APP</span>
+            </div>
+          </div>
+          <div class="hero-flow" aria-label="IoT architecture flow">
+            <div class="flow-node"><small>DEVICE</small><b>传感器 / PLC</b></div><i>→</i>
+            <div class="flow-node"><small>GATEWAY</small><b>边缘网关</b></div><i>→</i>
+            <div class="flow-node"><small>PLATFORM</small><b>IoT 服务</b></div><i>→</i>
+            <div class="flow-node"><small>APP</small><b>Web / Mobile</b></div>
+          </div>
+        </div>
+
+        <div class="metric-grid" id="metric-grid"></div>
+
+        <div class="dashboard-grid">
+          <div class="panel wide">
+            <div class="panel-head">
+              <div><h3>实时数据趋势</h3><p>DEV-001 · 环境监测终端</p></div>
+              <span class="chip">最近 60 秒</span>
+            </div>
+            <div class="legend"><span class="blue">温度 °C</span><span class="teal">湿度 %</span><span class="orange">压力 ×10</span></div>
+            <svg id="overview-chart" viewBox="0 0 760 250" class="chart" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h3>设备状态</h3><p>当前模拟设备</p></div></div>
+            <div class="donut-wrap">
+              <div class="donut" id="status-donut"><div><b id="online-percent">0%</b><span>在线率</span></div></div>
+              <div class="status-list" id="status-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h3>接入能力</h3><p>典型工业协议</p></div></div>
+            <div class="protocol-grid">
+              <div><b>MQTT</b><span>Telemetry / Event / Command</span></div>
+              <div><b>Modbus</b><span>TCP / RTU</span></div>
+              <div><b>TCP</b><span>自定义二进制协议</span></div>
+              <div><b>CAN</b><span>CAN Bus / DBC 解析</span></div>
+            </div>
+          </div>
+
+          <div class="panel span2">
+            <div class="panel-head"><div><h3>最新告警</h3><p>演示规则：温度 / 压力 / 离线</p></div><button class="text-btn" data-jump="alarms">查看全部</button></div>
+            <div class="table-wrap"><table><thead><tr><th>级别</th><th>告警</th><th>设备</th><th>发生时间</th><th>状态</th></tr></thead><tbody id="overview-alarm-table"></tbody></table></div>
+          </div>
+
+          <div class="panel span2">
+            <div class="panel-head"><div><h3>设备概览</h3><p>多类型设备统一接入</p></div><button class="text-btn" data-jump="devices">设备管理</button></div>
+            <div class="table-wrap"><table><thead><tr><th>设备</th><th>类型</th><th>协议</th><th>状态</th><th>最后上报</th></tr></thead><tbody id="overview-device-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-devices" class="view">
+        <div class="section-summary"><div><h2>设备统一管理</h2><p>演示不同协议、不同类型工业设备的统一建模与状态管理。</p></div><div class="summary-tags"><span>分组</span><span>在线状态</span><span>协议类型</span><span>最近通信</span></div></div>
+        <div class="panel">
+          <div class="toolbar"><input id="device-search" placeholder="搜索设备名称 / 编号"/><select id="protocol-filter"><option value="ALL">全部协议</option><option>MQTT</option><option>Modbus TCP</option><option>TCP</option><option>CAN</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>设备编号</th><th>设备名称</th><th>设备类型</th><th>协议</th><th>状态</th><th>当前数据</th><th>最后上报</th></tr></thead><tbody id="device-table"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-realtime" class="view">
+        <div class="section-summary"><div><h2>实时数据监控</h2><p>模拟设备每 2 秒刷新遥测数据，展示设备状态与实时曲线。</p></div><div class="live-pill"><span></span>2 秒刷新</div></div>
+        <div class="realtime-layout">
+          <div class="panel device-selector"><h3>选择设备</h3><div id="realtime-device-list"></div></div>
+          <div>
+            <div class="sensor-grid" id="sensor-grid"></div>
+            <div class="panel realtime-chart-panel"><div class="panel-head"><div><h3 id="realtime-chart-title">实时趋势</h3><p id="realtime-chart-subtitle"></p></div><span class="chip">Live</span></div><svg id="realtime-chart" viewBox="0 0 900 330" class="chart large" preserveAspectRatio="none"></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="section-summary"><div><h2>历史趋势分析</h2><p>按设备、测点和时间范围查询历史数据；此处使用固定虚拟数据模拟。</p></div></div>
+        <div class="panel history-filter"><label>设备<select id="history-device"></select></label><label>测点<select id="history-metric"><option value="temperature">温度</option><option value="humidity">湿度</option><option value="pressure">压力</option></select></label><label>时间范围<select><option>最近 24 小时</option><option>最近 7 天</option><option>最近 30 天</option></select></label><button class="primary-btn" id="history-query">查询</button></div>
+        <div class="panel"><div class="panel-head"><div><h3 id="history-title">历史趋势</h3><p>用于展示数据查询、趋势分析和报表基础能力</p></div><button class="ghost-btn">导出 CSV（示意）</button></div><svg id="history-chart" viewBox="0 0 1100 420" class="chart history" preserveAspectRatio="none"></svg></div>
+      </section>
+
+      <section id="view-alarms" class="view">
+        <div class="section-summary"><div><h2>告警中心</h2><p>演示告警分级、状态流转、设备关联与规则触发。</p></div><div class="summary-tags"><span>温度超限</span><span>压力异常</span><span>设备离线</span></div></div>
+        <div class="alarm-cards" id="alarm-cards"></div>
+        <div class="panel"><div class="toolbar"><select id="alarm-level-filter"><option value="ALL">全部级别</option><option value="严重">严重</option><option value="重要">重要</option><option value="提醒">提醒</option></select><select id="alarm-status-filter"><option value="ALL">全部状态</option><option value="未处理">未处理</option><option value="处理中">处理中</option><option value="已恢复">已恢复</option></select></div><div class="table-wrap"><table><thead><tr><th>级别</th><th>告警名称</th><th>设备</th><th>触发值</th><th>发生时间</th><th>状态</th></tr></thead><tbody id="alarm-table"></tbody></table></div></div>
+      </section>
+
+      <footer>
+        <span>Industrial IoT Demo Platform</span>
+        <span>仅用于能力演示 · 所有设备、数据与告警均为虚构</span>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
