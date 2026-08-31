@@ -1,36 +1,47 @@
-# Industrial IoT Demo Platform
+# Industrial IoT Software Development & Device Integration
 
-> Public sales / portfolio demo for **Industrial IoT software development and device integration**.  
-> All devices, telemetry, alarms and screenshots in this repository are fictional or sanitized demo data.
+Public portfolio and sales demonstration for Industrial IoT software development, device integration and connected monitoring platforms.
 
-## What This Demo Shows
+**Website:** https://mikewang.github.io/iot-demo-platform/  
+**Interactive Demo:** https://mikewang.github.io/iot-demo-platform/demo.html  
+**Project Inquiries:** [mikewang0814@gmail.com](mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry)
 
-This project demonstrates a typical Industrial IoT workflow from device connectivity to web visualization:
+> All devices, telemetry and alarms in this repository are fictional or sanitized demo data. No production customer data or credentials are included.
 
+## What We Build
+
+Typical projects include:
+
+- Industrial device and sensor integration
+- MQTT / Modbus TCP / Modbus RTU
+- TCP / UDP custom binary protocols
+- HTTP / WebSocket integrations
+- CAN Bus data acquisition and signal parsing
+- Edge gateway software
 - Device registry and online / offline status
-- MQTT / Modbus TCP / TCP / CAN Bus integration capability
 - Real-time telemetry monitoring
-- Historical trend analysis
-- Alarm severity and workflow status
-- Web dashboard visualization
-- Extensible APIs, mobile applications and third-party integration
+- Historical trends and data queries
+- Alarm and event management
+- Task scheduling and device commands
+- Automated reports
+- Web management dashboards
+- Android and mobile monitoring applications
+- Third-party API and data forwarding
+- Existing IoT platform enhancement
+- Private / on-premise deployment
 
-## Project Inquiries
+## Who This Is For
 
-If you have hardware, a device manual or a communication protocol but need an IoT platform, device integration, dashboard or mobile application, contact:
+The strongest fit is usually a company that already has hardware but needs the software layer around it:
 
-**Email:** [mikewang0814@gmail.com](mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry)
+- Industrial equipment manufacturers
+- Sensor and instrumentation companies
+- Smart hardware teams
+- Industrial monitoring projects
+- Vehicle / CAN Bus projects
+- Existing IoT platform owners
 
-Useful information to include in an inquiry:
-
-1. Device / product type
-2. Communication method or protocol
-3. Whether a protocol document is available
-4. Number of device types to integrate
-5. Required Web / Android / mobile interfaces
-6. Main business functions or monitoring requirements
-
-## Architecture
+## Reference Architecture
 
 ```mermaid
 flowchart LR
@@ -52,7 +63,7 @@ flowchart LR
     D --> H
 ```
 
-A production implementation can be extended into:
+A production implementation can extend this into:
 
 ```text
 Industrial Devices
@@ -68,36 +79,21 @@ PostgreSQL / Time-series Storage
 Web / Android / Mobile / API
 ```
 
-## Demo Pages
+## Interactive Demo
+
+Open:
+
+https://mikewang.github.io/iot-demo-platform/demo.html
+
+The demo includes:
 
 | Page | Capability |
 |---|---|
-| Overview | KPIs, live trend, device status, protocols and latest alarms |
+| Overview | KPIs, live trends, device status, protocols and latest alarms |
 | Device Management | Device types, protocols, connectivity and current telemetry |
 | Real-time Monitoring | Device selector, live values and dynamic trends |
 | Historical Trends | Query simulated history by device and metric |
 | Alarm Center | Severity, trigger value and alarm workflow status |
-
-## Device & Protocol Capabilities
-
-Typical customization work can include:
-
-- MQTT Topic / Payload design
-- MQTT telemetry, events and commands
-- Modbus TCP / Modbus RTU
-- TCP / UDP custom binary protocols
-- HTTP / WebSocket integration
-- CAN Bus data acquisition and parsing
-- CAN / DBC signal extraction
-- Device commands and remote configuration
-- Heartbeat and offline detection
-- Edge gateway software
-- Data forwarding to third-party platforms
-- Alarm engine and scheduled tasks
-- Automated reports
-- Android applications and mobile monitoring
-- Existing IoT system enhancement
-- Private deployment
 
 ## Suggested Production Stack
 
@@ -108,12 +104,27 @@ A production system can use technologies such as:
 - **MQTT:** Mosquitto / EMQX
 - **Database:** PostgreSQL / TimescaleDB
 - **Gateway:** Java / Python / Embedded Linux
-- **Mobile:** Android / Mini Program / mobile web
+- **Mobile:** Android / mobile web
 - **Deployment:** Docker / Nginx / Private Cloud
+
+## Project Inquiry
+
+If you have hardware, a device manual or a communication protocol and need an IoT platform, device integration, dashboard or mobile application, email:
+
+**mikewang0814@gmail.com**
+
+Useful information to include:
+
+1. Device / product type
+2. Communication method or protocol
+3. Whether a protocol document is available
+4. Number of device types to integrate
+5. Required Web / Android / mobile interfaces
+6. Main business functions or monitoring requirements
 
 ## Run Locally
 
-This V1 sales demo is intentionally static and does not require a backend, database or MQTT broker.
+The public sales demo is static and does not require a backend, database or MQTT broker.
 
 ```bash
 python -m http.server 8080
@@ -125,17 +136,8 @@ Then open:
 http://localhost:8080
 ```
 
-## GitHub Pages
-
-The repository can be hosted directly with GitHub Pages:
-
-`Settings → Pages → Build and deployment → Deploy from a branch → main / root`
-
-The public URL is normally:
-
-```text
-https://mikewang.github.io/iot-demo-platform/
-```
+- Marketing site: `/`
+- Interactive demo: `/demo.html`
 
 ## Data & Security Notice
 
