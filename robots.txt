@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mikewang.github.io/iot-demo-platform/sitemap.xml
