@@ -1,19 +1,19 @@
 # Demo Data Specification
 
-所有数据仅用于销售演示。
+All data in this repository is fictional and intended only for public sales demonstration.
 
-## Device model
+## Device Model
 
 ```json
 {
   "code": "DEV-001",
-  "name": "环境监测终端",
+  "name": "Environmental Monitoring Terminal",
   "protocol": "MQTT",
   "status": "ONLINE"
 }
 ```
 
-## Telemetry
+## Telemetry Example
 
 ```json
 {
@@ -27,7 +27,7 @@
 }
 ```
 
-## Suggested production MQTT topics
+## Suggested Production MQTT Topics
 
 ```text
 demo/devices/{deviceCode}/telemetry
@@ -35,3 +35,18 @@ demo/devices/{deviceCode}/status
 demo/devices/{deviceCode}/event
 demo/devices/{deviceCode}/command
 ```
+
+## Security Rules for the Public Demo
+
+Do not add any production information to this repository, including:
+
+- Customer names
+- Production device IDs
+- Public or private IP addresses
+- MQTT usernames or passwords
+- Database credentials
+- Real CAN IDs / DBC files belonging to a customer
+- Private protocol documents
+- Production API keys or tokens
+
+Project inquiries: **mikewang0814@gmail.com**
