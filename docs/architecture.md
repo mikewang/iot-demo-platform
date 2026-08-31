@@ -7,12 +7,12 @@ Mock Devices
    ↓
 Browser-side Telemetry Simulator
    ↓
-Device State / Realtime Data / Alarm Mock
+Device State / Real-time Data / Alarm Mock
    ↓
 Web Dashboard
 ```
 
-V1 不依赖真实 MQTT Broker 或数据库，适合使用 GitHub Pages 公开展示。
+V1 does not depend on a real MQTT broker or database. It is intentionally designed for public demonstration through GitHub Pages.
 
 ## Production Extension
 
@@ -34,5 +34,20 @@ Backend Services
         ↓
 PostgreSQL / Time-series Storage
         ↓
-Web / Android / Mini Program / Third-party System
+Web / Android / Mobile / Third-party Systems
 ```
+
+## Typical Delivery Scope
+
+A production project can be delivered in stages:
+
+1. Device protocol review
+2. Protocol adapter / gateway integration
+3. Device registry and connectivity management
+4. Telemetry storage and query
+5. Alarm and event workflows
+6. Web dashboard / Android application
+7. Third-party API integration
+8. Private deployment and operational handover
+
+Project inquiries: **mikewang0814@gmail.com**
