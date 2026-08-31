@@ -3,149 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Industrial IoT software development and device integration demo for MQTT, Modbus, TCP, CAN Bus, real-time monitoring and alarms." />
-  <meta name="keywords" content="Industrial IoT, MQTT, Modbus, CAN Bus, device integration, IoT dashboard, telemetry, edge gateway" />
-  <title>Industrial IoT Demo Platform</title>
-  <link rel="stylesheet" href="assets/styles.css" />
+  <meta name="description" content="Industrial IoT software development and device integration for equipment manufacturers. MQTT, Modbus, TCP, CAN Bus, edge gateway, dashboards, alarms, APIs and private deployment." />
+  <meta name="keywords" content="Industrial IoT development, MQTT integration, Modbus integration, CAN Bus development, IoT dashboard, device integration, edge gateway, telemetry platform" />
+  <meta name="author" content="IoT Demo Platform" />
+  <meta property="og:title" content="Industrial IoT Software Development & Device Integration" />
+  <meta property="og:description" content="From device protocols to cloud, web dashboards and mobile applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mikewang.github.io/iot-demo-platform/" />
+  <title>Industrial IoT Software Development & Device Integration</title>
+  <link rel="stylesheet" href="assets/landing.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">I</div>
-        <div>
-          <strong>IoT Demo</strong>
-          <span>Industrial IoT Platform</span>
-        </div>
-      </div>
-      <div class="demo-badge">PUBLIC DEMO · MOCK DATA ONLY</div>
-      <nav id="nav">
-        <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
-        <button class="nav-item" data-view="devices"><span>▦</span>Device Management</button>
-        <button class="nav-item" data-view="realtime"><span>⌁</span>Real-time Monitor</button>
-        <button class="nav-item" data-view="history"><span>⌗</span>History</button>
-        <button class="nav-item" data-view="alarms"><span>!</span>Alarm Center</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">I</span>
+        <span><b>Industrial IoT</b><small>Software & Device Integration</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#industries">Who We Help</a>
+        <a href="#process">Process</a>
+        <a href="demo.html">Live Demo</a>
       </nav>
-      <div class="sidebar-foot">
-        <div class="status-dot"></div>
-        <div><b>Demo Online</b><span>Mock Telemetry Running</span></div>
-      </div>
-    </aside>
+      <a class="btn btn-primary" href="mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry">Discuss Your Project</a>
+    </div>
+  </header>
 
-    <main class="main">
-      <header class="topbar">
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <div class="eyebrow">INDUSTRIAL IOT · DEVICE INTEGRATION · SALES DEMO</div>
-          <h1 id="page-title">Overview</h1>
+          <div class="eyebrow">Industrial IoT Software Development</div>
+          <h1>Connect your hardware to the <span>cloud, web and mobile.</span></h1>
+          <p class="hero-copy">Custom Industrial IoT software for equipment manufacturers, sensor companies and smart hardware teams. We handle device connectivity, protocol integration, telemetry, dashboards, alarms, reporting and third-party APIs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="demo.html">View Interactive Demo →</a>
+            <a class="btn btn-outline" href="mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry">Request a Technical Review</a>
+          </div>
+          <div class="hero-note">Have hardware and a protocol, but no platform? Send the protocol document and project requirements for an initial technical discussion.</div>
+          <div class="protocols"><span>MQTT</span><span>Modbus TCP / RTU</span><span>TCP / UDP</span><span>CAN Bus</span><span>HTTP / WebSocket</span><span>Custom Protocols</span></div>
         </div>
-        <div class="top-actions">
-          <div class="live-pill"><span></span>Live Mock Data</div>
-          <a class="primary-btn" href="mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry" style="text-decoration:none;display:inline-block">Request a Quote</a>
-          <button class="ghost-btn" id="reset-demo">Reset Demo</button>
-        </div>
-      </header>
 
-      <section id="view-overview" class="view active">
-        <div class="hero-card">
+        <div class="demo-window" aria-label="Industrial IoT dashboard preview">
+          <div class="window-bar"><i></i><i></i><i></i><span>Industrial IoT Platform · Public Demo</span></div>
+          <div class="window-body">
+            <div class="window-kpis">
+              <div class="window-kpi"><small>CONNECTED DEVICES</small><b>128</b></div>
+              <div class="window-kpi"><small>ONLINE RATE</small><b>96.4%</b></div>
+              <div class="window-kpi"><small>ACTIVE ALARMS</small><b>7</b></div>
+            </div>
+            <div class="mini-chart"></div>
+            <div class="mini-bottom">
+              <div class="mini-table"><small style="color:#7f98b2">LATEST TELEMETRY</small><div class="mini-lines"><div></div><div></div><div></div></div></div>
+              <div class="mini-status"><small style="color:#7f98b2">DEVICE STATUS</small><div class="status-ring"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><b>Device-to-Cloud</b><span>Complete integration chain</span></div>
+        <div class="trust-item"><b>Industrial Protocols</b><span>MQTT · Modbus · TCP · CAN</span></div>
+        <div class="trust-item"><b>Web & Mobile</b><span>Dashboards · Android · API</span></div>
+        <div class="trust-item"><b>Private Deployment</b><span>Docker · Nginx · On-premise</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">What We Build</div>
+          <h2>Industrial IoT software from device integration to production platforms.</h2>
+          <p>Projects can start with a single device protocol or scale into a complete monitoring platform with web, mobile, alarms, reporting and external integrations.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">01</div><h3>Device & Protocol Integration</h3><p>Connect existing industrial hardware to a reliable software platform.</p><ul><li>MQTT / TCP / HTTP / WebSocket</li><li>Modbus TCP / RTU</li><li>CAN Bus / frame parsing</li><li>Custom binary protocols</li></ul></article>
+          <article class="service-card"><div class="service-icon">02</div><h3>IoT Backend Platform</h3><p>Backend services for connected devices and industrial telemetry.</p><ul><li>Device registry & status</li><li>Telemetry processing</li><li>Command & task scheduling</li><li>Open API integration</li></ul></article>
+          <article class="service-card"><div class="service-icon">03</div><h3>Monitoring & Visualization</h3><p>Turn raw device data into clear operational information.</p><ul><li>Real-time dashboards</li><li>Historical trends</li><li>Alarm & event center</li><li>Data export & reports</li></ul></article>
+          <article class="service-card"><div class="service-icon">04</div><h3>Edge Gateway Software</h3><p>Protocol adaptation and field-side data handling close to equipment.</p><ul><li>Protocol conversion</li><li>Edge filtering & buffering</li><li>Offline recovery</li><li>Store-and-forward</li></ul></article>
+          <article class="service-card"><div class="service-icon">05</div><h3>Web & Mobile Applications</h3><p>Operational interfaces for engineering teams and end users.</p><ul><li>Web management console</li><li>Android applications</li><li>Mobile monitoring</li><li>Role-based access</li></ul></article>
+          <article class="service-card"><div class="service-icon">06</div><h3>Existing System Extension</h3><p>Add devices, protocols and capabilities without rebuilding everything.</p><ul><li>New device adapters</li><li>New dashboards & reports</li><li>Third-party data push</li><li>Legacy system modernization</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="architecture">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Reference Architecture</div>
+          <h2>A complete device-to-application IoT chain.</h2>
+          <p>The demo uses mock data, while production projects can connect real devices, gateways, brokers, databases and external business systems.</p>
+        </div>
+        <div class="architecture">
+          <div class="arch-flow">
+            <div class="arch-node"><small>Field</small><b>Sensors / PLC / CAN</b><span>Industrial devices</span></div><div class="arch-arrow">→</div>
+            <div class="arch-node"><small>Edge</small><b>IoT Gateway</b><span>Protocol adapter</span></div><div class="arch-arrow">→</div>
+            <div class="arch-node"><small>Transport</small><b>MQTT / TCP / Modbus</b><span>Secure connectivity</span></div><div class="arch-arrow">→</div>
+            <div class="arch-node"><small>Platform</small><b>IoT Backend</b><span>Telemetry · Rules · Alarms</span></div><div class="arch-arrow">→</div>
+            <div class="arch-node"><small>Applications</small><b>Web / Mobile / API</b><span>Monitoring & integration</span></div>
+          </div>
+          <div class="cap-row"><span>Device Registry</span><span>Online / Offline</span><span>Telemetry Storage</span><span>Rule Engine</span><span>Alarm Center</span><span>Task Scheduler</span><span>Automatic Reports</span><span>Third-party API</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Who We Help</div>
+          <h2>Best fit for companies that already have hardware.</h2>
+          <p>The strongest fit is a company with devices, sensors or embedded products that needs the software layer around them.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card"><b>Industrial Equipment Manufacturers</b><p>Add remote monitoring, device management and cloud connectivity to existing products.</p></article>
+          <article class="audience-card"><b>Sensor & Instrumentation Companies</b><p>Build dashboards, alarms, reports and APIs around measurement devices.</p></article>
+          <article class="audience-card"><b>Smart Hardware Teams</b><p>Move from prototype hardware to a complete customer-facing IoT product.</p></article>
+          <article class="audience-card"><b>Industrial Monitoring Projects</b><p>Connect field sensors for structural, environmental, energy or equipment monitoring.</p></article>
+          <article class="audience-card"><b>Vehicle / CAN Bus Projects</b><p>Collect CAN frames, parse signals and expose data through web or mobile applications.</p></article>
+          <article class="audience-card"><b>Existing IoT Platform Owners</b><p>Add new devices, protocols, reports, integrations and mobile capabilities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Typical Project Scenarios</div>
+          <h2>Start small, validate the chain, then scale.</h2>
+          <p>These are sanitized reference scenarios rather than customer claims.</p>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario"><div class="scenario-number">SCENARIO 01</div><h3>Device Integration PoC</h3><p>Validate a new industrial device before investing in a full platform.</p><div class="scenario-flow">Device → Protocol Adapter → MQTT → Dashboard</div></article>
+          <article class="scenario"><div class="scenario-number">SCENARIO 02</div><h3>Remote Equipment Monitoring</h3><p>Provide centralized visibility for distributed equipment and sensors.</p><div class="scenario-flow">Field Devices → Gateway → Cloud → Alarms → Reports</div></article>
+          <article class="scenario"><div class="scenario-number">SCENARIO 03</div><h3>CAN Data Platform</h3><p>Convert CAN Bus traffic into structured, searchable signals and applications.</p><div class="scenario-flow">CAN Bus → Gateway → Signal Parsing → Web / Mobile</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Development Process</div><h2>A practical path from protocol document to deployment.</h2></div>
+        <div class="process-grid">
+          <div class="step"><div class="step-num">1</div><b>Requirement Review</b><span>Hardware, use case and target users</span></div>
+          <div class="step"><div class="step-num">2</div><b>Protocol Analysis</b><span>Communication document and data model</span></div>
+          <div class="step"><div class="step-num">3</div><b>Architecture</b><span>Gateway, backend, storage and interfaces</span></div>
+          <div class="step"><div class="step-num">4</div><b>Implementation</b><span>Device integration and application development</span></div>
+          <div class="step"><div class="step-num">5</div><b>Integration Test</b><span>Real device / simulator verification</span></div>
+          <div class="step"><div class="step-num">6</div><b>Deployment</b><span>Cloud, private server or customer environment</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="container">
+        <div class="contact-box">
           <div>
-            <div class="hero-kicker">FROM DEVICE PROTOCOLS TO WEB & MOBILE</div>
-            <h2>Have hardware and a protocol,<br/>but no IoT platform?</h2>
-            <p>We build custom Industrial IoT software for equipment manufacturers and smart hardware teams — device connectivity, telemetry, dashboards, alarms, reports, APIs and system integration.</p>
-            <div class="hero-tags">
-              <span>MQTT</span><span>Modbus</span><span>TCP</span><span>CAN Bus</span><span>Edge Gateway</span><span>Web / Android</span>
-            </div>
-            <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-              <a href="mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry" style="background:#fff;color:#1769e8;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none">Discuss Your Project</a>
-              <span style="align-self:center;font-size:11px;opacity:.85">mikewang0814@gmail.com</span>
-            </div>
+            <div class="eyebrow" style="margin-bottom:12px;color:#bde8ff">Project Inquiry</div>
+            <h2>Have a device or protocol to integrate?</h2>
+            <p>Send a short project description, device type, communication method and protocol documentation if available. We can start with a technical feasibility review or a small proof of concept.</p>
+            <div class="email-text">Email: mikewang0814@gmail.com</div>
           </div>
-          <div class="hero-flow" aria-label="IoT architecture flow">
-            <div class="flow-node"><small>DEVICE</small><b>Sensors / PLC</b></div><i>→</i>
-            <div class="flow-node"><small>GATEWAY</small><b>Edge Gateway</b></div><i>→</i>
-            <div class="flow-node"><small>PLATFORM</small><b>IoT Services</b></div><i>→</i>
-            <div class="flow-node"><small>APP</small><b>Web / Mobile</b></div>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:mikewang0814@gmail.com?subject=Industrial%20IoT%20Project%20Inquiry&body=Device%20type%3A%0ACommunication%20protocol%3A%0AProject%20requirements%3A%0A">Email Project Details</a>
+            <a class="btn btn-outline" href="demo.html">Open Live Demo</a>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="metric-grid" id="metric-grid"></div>
-
-        <div class="dashboard-grid">
-          <div class="panel wide">
-            <div class="panel-head">
-              <div><h3>Real-time Telemetry</h3><p>DEV-001 · Environmental Monitoring Terminal</p></div>
-              <span class="chip">Last 60 Seconds</span>
-            </div>
-            <div class="legend"><span class="blue">Temperature °C</span><span class="teal">Humidity %</span><span class="orange">Pressure</span></div>
-            <svg id="overview-chart" viewBox="0 0 760 250" class="chart" preserveAspectRatio="none"></svg>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><div><h3>Device Status</h3><p>Current demo devices</p></div></div>
-            <div class="donut-wrap">
-              <div class="donut" id="status-donut"><div><b id="online-percent">0%</b><span>Online Rate</span></div></div>
-              <div class="status-list" id="status-list"></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><div><h3>Integration Capabilities</h3><p>Common industrial protocols</p></div></div>
-            <div class="protocol-grid">
-              <div><b>MQTT</b><span>Telemetry / Event / Command</span></div>
-              <div><b>Modbus</b><span>TCP / RTU</span></div>
-              <div><b>TCP</b><span>Custom Binary Protocols</span></div>
-              <div><b>CAN Bus</b><span>Frames / Signal Parsing</span></div>
-            </div>
-          </div>
-
-          <div class="panel span2">
-            <div class="panel-head"><div><h3>Latest Alarms</h3><p>Temperature / Pressure / Connectivity examples</p></div><button class="text-btn" data-jump="alarms">View All</button></div>
-            <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Alarm</th><th>Device</th><th>Time</th><th>Status</th></tr></thead><tbody id="overview-alarm-table"></tbody></table></div>
-          </div>
-
-          <div class="panel span2">
-            <div class="panel-head"><div><h3>Connected Devices</h3><p>Multiple device types and protocols</p></div><button class="text-btn" data-jump="devices">Device Management</button></div>
-            <div class="table-wrap"><table><thead><tr><th>Device</th><th>Type</th><th>Protocol</th><th>Status</th><th>Last Seen</th></tr></thead><tbody id="overview-device-table"></tbody></table></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-devices" class="view">
-        <div class="section-summary"><div><h2>Device Management</h2><p>Unified modeling and connectivity status for different industrial devices and protocols.</p></div><div class="summary-tags"><span>Device Registry</span><span>Online / Offline</span><span>Protocols</span><span>Last Seen</span></div></div>
-        <div class="panel">
-          <div class="toolbar"><input id="device-search" placeholder="Search device name / code"/><select id="protocol-filter"><option value="ALL">All Protocols</option><option>MQTT</option><option>Modbus TCP</option><option>TCP</option><option>CAN</option></select></div>
-          <div class="table-wrap"><table><thead><tr><th>Device Code</th><th>Device Name</th><th>Type</th><th>Protocol</th><th>Status</th><th>Current Telemetry</th><th>Last Seen</th></tr></thead><tbody id="device-table"></tbody></table></div>
-        </div>
-      </section>
-
-      <section id="view-realtime" class="view">
-        <div class="section-summary"><div><h2>Real-time Monitoring</h2><p>Mock telemetry refreshes every 2 seconds to demonstrate live monitoring.</p></div><div class="live-pill"><span></span>2-second Refresh</div></div>
-        <div class="realtime-layout">
-          <div class="panel device-selector"><h3>Select Device</h3><div id="realtime-device-list"></div></div>
-          <div>
-            <div class="sensor-grid" id="sensor-grid"></div>
-            <div class="panel realtime-chart-panel"><div class="panel-head"><div><h3 id="realtime-chart-title">Real-time Trend</h3><p id="realtime-chart-subtitle"></p></div><span class="chip">Live</span></div><svg id="realtime-chart" viewBox="0 0 900 330" class="chart large" preserveAspectRatio="none"></svg></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-history" class="view">
-        <div class="section-summary"><div><h2>Historical Trends</h2><p>Query historical data by device, measurement and time range. This page uses simulated data.</p></div></div>
-        <div class="panel history-filter"><label>Device<select id="history-device"></select></label><label>Metric<select id="history-metric"><option value="temperature">Temperature</option><option value="humidity">Humidity</option><option value="pressure">Pressure</option></select></label><label>Time Range<select><option>Last 24 Hours</option><option>Last 7 Days</option><option>Last 30 Days</option></select></label><button class="primary-btn" id="history-query">Query</button></div>
-        <div class="panel"><div class="panel-head"><div><h3 id="history-title">Historical Trend</h3><p>Example of data query, trend analysis and reporting capabilities</p></div><button class="ghost-btn">Export CSV (Demo)</button></div><svg id="history-chart" viewBox="0 0 1100 420" class="chart history" preserveAspectRatio="none"></svg></div>
-      </section>
-
-      <section id="view-alarms" class="view">
-        <div class="section-summary"><div><h2>Alarm Center</h2><p>Alarm severity, workflow status, device relationship and rule triggers.</p></div><div class="summary-tags"><span>High Temperature</span><span>Pressure</span><span>Device Offline</span></div></div>
-        <div class="alarm-cards" id="alarm-cards"></div>
-        <div class="panel"><div class="toolbar"><select id="alarm-level-filter"><option value="ALL">All Severities</option><option value="Critical">Critical</option><option value="Major">Major</option><option value="Info">Info</option></select><select id="alarm-status-filter"><option value="ALL">All Statuses</option><option value="Open">Open</option><option value="Investigating">Investigating</option><option value="Recovered">Recovered</option></select></div><div class="table-wrap"><table><thead><tr><th>Severity</th><th>Alarm</th><th>Device</th><th>Trigger</th><th>Time</th><th>Status</th></tr></thead><tbody id="alarm-table"></tbody></table></div></div>
-      </section>
-
-      <footer>
-        <span>Industrial IoT Demo Platform</span>
-        <span>Mock data only · Project inquiries: <a href="mailto:mikewang0814@gmail.com" style="color:inherit">mikewang0814@gmail.com</a></span>
-      </footer>
-    </main>
-  </div>
-  <script src="assets/app.js"></script>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><b style="color:#dce8f3">Industrial IoT Software & Device Integration</b><div class="legal-note">Public portfolio and sales demonstration. Demo data is simulated and does not represent customer production systems.</div></div>
+      <div class="footer-links"><a href="demo.html">Live Demo</a><a href="https://github.com/mikewang/iot-demo-platform">GitHub</a><a href="mailto:mikewang0814@gmail.com">Contact</a></div>
+    </div>
+  </footer>
 </body>
 </html>
